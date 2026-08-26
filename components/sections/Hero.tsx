@@ -13,16 +13,19 @@ const trustPoints = [
 const bookingOptions = [
   {
     icon: 'bolt' as const,
+    slug: 'instant-ride',
     title: 'Instant city ride',
     meta: 'From ₹299 · 2 hours',
   },
   {
     icon: 'road' as const,
+    slug: 'outstation',
     title: 'Outstation trip',
     meta: 'From ₹1,499 · per day',
   },
   {
     icon: 'calendar' as const,
+    slug: 'hourly-monthly',
     title: 'Hourly or monthly',
     meta: 'From ₹199 · per hour',
   },
@@ -144,7 +147,7 @@ export function Hero() {
                 {bookingOptions.map((option) => (
                   <li key={option.title}>
                     <a
-                      href="/book"
+                      href={`/services/${option.slug}`}
                       className="flex items-center gap-4 rounded-xl border border-slate-200 bg-white/70 p-3.5 transition-all duration-300 hover:translate-x-1 hover:border-brand-300 hover:bg-brand-50"
                     >
                       <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-brand-50 text-brand-600">
