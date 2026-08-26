@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    /* Room for the sticky mobile CTA bar so it never covers page content. */
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* Give in-page anchors clearance under the sticky header. */
+  :target {
+    scroll-margin-top: 6rem;
+  }
+
+  ::selection {
+    @apply bg-brand-600 text-white;
+  }
+}
+
+@layer components {
+  /* Shared typography for legal pages, blog posts and other long-form copy. */
+  .prose-ctd {
+    @apply max-w-none text-ink-muted;
+  }
+  .prose-ctd h2 {
+    @apply mt-10 text-2xl font-semibold tracking-tight text-ink;
+  }
+  .prose-ctd h3 {
+    @apply mt-8 text-xl font-semibold tracking-tight text-ink;
+  }
+  .prose-ctd p {
+    @apply mt-4 leading-relaxed;
+  }
+  .prose-ctd ul {
+    @apply mt-4 list-disc space-y-2 pl-6;
+  }
+  .prose-ctd ol {
+    @apply mt-4 list-decimal space-y-2 pl-6;
+  }
+  .prose-ctd a {
+    @apply font-medium text-brand-600 underline underline-offset-2 hover:text-brand-700;
+  }
+  .prose-ctd strong {
+    @apply font-semibold text-ink;
+  }
+  .prose-ctd blockquote {
+    @apply mt-6 border-l-4 border-brand-200 pl-5 italic;
+  }
+  .prose-ctd table {
+    @apply mt-6 w-full border-collapse text-left text-sm;
+  }
+  .prose-ctd th {
+    @apply border-b border-slate-300 pb-2 font-semibold text-ink;
+  }
+  .prose-ctd td {
+    @apply border-b border-slate-200 py-2.5 align-top;
+  }
+  .prose-ctd code {
+    @apply rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[0.9em] text-ink;
+  }
+  .prose-ctd hr {
+    @apply my-10 border-slate-200;
+  }
+}
+
+/* Respect users who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

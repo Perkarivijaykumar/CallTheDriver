@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" width="240" height="48" role="img" aria-label="CallTheDriver">
+  <rect x="0" y="6" width="36" height="36" rx="10" fill="#1f47d6"/>
+  <path fill="#ffffff" d="M18 10a14 14 0 1 0 0 28 14 14 0 0 0 0-28Zm0 3a11 11 0 0 1 10.5 7.8H7.5A11 11 0 0 1 18 13Zm-1.5 10.8v10.7A11 11 0 0 1 7.2 23.8h9.3Zm3 0h9.3a11 11 0 0 1-9.3 10.7V23.8Z"/>
+  <text x="48" y="32" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="700" fill="#0f172a">Call<tspan fill="#1f47d6">The</tspan>Driver</text>
+</svg>
